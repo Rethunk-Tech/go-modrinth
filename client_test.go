@@ -459,15 +459,20 @@ func TestNewDefaultsTheBaseURLAndTrimsTheSlash(t *testing.T) {
 	}
 }
 
+var (
+	goodIDs = []string{"AANobbMI", "sodium", "my.mod_1-2", strings.Repeat("a", 64)}
+	badIDs  = []string{"", ".", "..", "../etc", "a/b", "a b", "a?b", strings.Repeat("a", 65)}
+)
+
 // ValidID is the only check between a caller's id and a request path or a site link.
 func TestValidIDRefusesPathTricks(t *testing.T) {
 	t.Parallel()
-	for _, id := range []string{"AANobbMI", "sodium", "my.mod_1-2", strings.Repeat("a", 64)} {
+	for _, id := range goodIDs {
 		if !ValidID(id) {
 			t.Errorf("%q refused", id)
 		}
 	}
-	for _, id := range []string{"", ".", "..", "../etc", "a/b", "a b", "a?b", strings.Repeat("a", 65)} {
+	for _, id := range badIDs {
 		if ValidID(id) {
 			t.Errorf("%q accepted", id)
 		}

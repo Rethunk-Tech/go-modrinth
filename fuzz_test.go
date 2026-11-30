@@ -9,10 +9,10 @@ import (
 )
 
 func FuzzValidID(f *testing.F) {
-	for _, id := range []string{
-		"AANobbMI", "sodium", "my.mod_1-2", strings.Repeat("a", 64),
-		"", ".", "..", "../etc", "a/b", "a b", "a?b", strings.Repeat("a", 65),
-	} {
+	for _, id := range goodIDs {
+		f.Add(id)
+	}
+	for _, id := range badIDs {
 		f.Add(id)
 	}
 	f.Fuzz(func(t *testing.T, id string) {
