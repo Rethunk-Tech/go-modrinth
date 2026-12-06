@@ -4,11 +4,6 @@
 protocol half of a source driver, so a program that searches or installs Modrinth projects imports it; it imports
 go-httpkit and the standard library only, never a consumer package.
 
-## Gate
-
-`gate` is the command. Each override in `.gate.toml` is there because a
-runner cannot resolve that check from PATH.
-
 ## Shape
 
 - `Client.do` is the single request path for every method: it caps the answer at `maxBody` (16 MiB), refuses a
